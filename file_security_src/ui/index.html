@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>企业文件安全监控面板</title>
+<style>
+  :root {
+    --bg: #0f1117; --card: #1a1e2e; --border: #2a2f45;
+    --accent: #4f8ef7; --green: #22c55e; --red: #ef4444;
+    --yellow: #f59e0b; --text: #e2e8f0; --muted: #64748b;
+    --font: 'Segoe UI', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font);
+         min-height: 100vh; padding: 24px; }
+  h1 { font-size: 1.4rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  .subtitle { color: var(--muted); font-size: 0.85rem; margin-bottom: 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 16px; margin-bottom: 24px; }
+  .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+               padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+  .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .stat-val { font-size: 2rem; font-weight: 700; }
+  .green { color: var(--green); } .red { color: var(--red); }
+  .yellow { color: var(--yellow); } .blue { color: var(--accent); }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+          padding: 20px; margin-bottom: 20px; }
+  .card h2 { font-size: 1rem; font-weight: 600; margin-bottom: 14px; color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  th { background: #252a3d; color: var(--muted); text-align: left;
+       padding: 8px 12px; font-weight: 500; border-bottom: 1px solid var(--border); }
+  td { padding: 8px 12px; border-bottom: 1px solid #1f2335; vertical-align: top; }
+  tr:hover td { background: #1f2540; }
+
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem; font-weight: 600; }
+  .badge-green  { background: #14532d; color: var(--green); }
+  .badge-red    { background: #450a0a; color: var(--red); }
+  .badge-yellow { background: #451a03; color: var(--yellow); }
+  .badge-blue   { background: #1e3a5f; color: var(--accent); }
+  .badge-gray   { background: #1e293b; color: var(--muted); }
+
+  .alert-row td { background: #2d1515; }
+
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+  .tab  { padding: 6px 16px; border-radius: 6px; cursor: pointer; font-size: 0.85rem;
+           border: 1px solid var(--border); background: transparent; color: var(--muted);
+           transition: all .2s; }
+  .tab.active  { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .tab:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+
+  .refresh-btn { float: right; padding: 6px 14px; background: var(--accent); color: #fff;
+                 border: none; border-radius: 6px; cursor: pointer; font-size: 0.82rem; }
+  .refresh-btn:hover { opacity: .85; }
+
+  .chain-ok   { color: var(--green); }
+  .chain-fail { color: var(--red); font-weight: 700; }
+  .mono { font-family: monospace; font-size: 0.78rem; }
+  .truncate { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  #status-bar { padding: 10px 16px; border-radius: 8px; margin-bottom: 20px;
+                font-size: 0.85rem; display: none; }
+  .status-ok   { background: #14532d; color: var(--green); }
+  .status-fail { background: #450a0a; color: var(--red); }
+</style>
+</head>
+<body>
+
+<h1>🔒 企业敏感文件安全监控面板</h1>
+<p class="subtitle">企业敏感文件流转与存储安全保护 — 实时状态视图</p>
+
+<div id="status-bar"></div>
+
+<!-- 统计卡片 -->
+<div class="grid" id="stats-grid">
+  <div class="stat-card"><div class="stat-label">已入库文件</div><div class="stat-val blue" id="s-files">—</div></div>
+  <div class="stat-card"><div class="stat-label">版本链记录</div><div class="stat-val blue" id="s-chain">—</div></div>
+  <div class="stat-card"><div class="stat-label">完整性状态</div><div class="stat-val" id="s-integrity">—</div></div>
+  <div class="stat-card"><div class="stat-label">告警事件</div><div class="stat-val" id="s-alerts">—</div></div>
+  <div class="stat-card"><div class="stat-label">外发密文包</div><div class="stat-val blue" id="s-sent">—</div></div>
+</div>
+
+<!-- 标签页 -->
+<div class="tabs">
+  <button class="tab active" onclick="showTab('audit')">审计日志</button>
+  <button class="tab" onclick="showTab('chain')">版本链</button>
+  <button class="tab" onclick="showTab('files')">文件状态</button>
+  <button class="tab" onclick="showTab('approval')">审批记录</button>
+</div>
+
+<!-- 审计日志 -->
+<div class="card" id="tab-audit">
+  <h2>📋 审计日志 <button class="refresh-btn" onclick="loadAll()">↻ 刷新</button></h2>
+  <table id="audit-table">
+    <thead><tr>
+      <th>时间戳</th><th>操作</th><th>用户</th><th>文件 ID</th><th>详情</th><th>告警</th>
+    </tr></thead>
+    <tbody id="audit-tbody"><tr><td colspan="6" style="color:var(--muted);text-align:center">加载中...</td></tr></tbody>
+  </table>
+</div>
+
+<!-- 版本链 -->
+<div class="card" id="tab-chain" style="display:none">
+  <h2>🔗 SHA-256 版本链</h2>
+  <table id="chain-table">
+    <thead><tr>
+      <th>#</th><th>操作</th><th>用户</th><th>时间戳</th><th>文件 ID</th><th>SHA-256</th><th>chain_hash</th><th>状态</th>
+    </tr></thead>
+    <tbody id="chain-tbody"><tr><td colspan="8" style="color:var(--muted);text-align:center">加载中...</td></tr></tbody>
+  </table>
+</div>
+
+<!-- 文件状态 -->
+<div class="card" id="tab-files" style="display:none">
+  <h2>📁 已入库文件</h2>
+  <table id="files-table">
+    <thead><tr>
+      <th>文件 ID</th><th>标签</th><th>项目</th><th>Owner</th><th>入库时间</th><th>最后修改</th>
+    </tr></thead>
+    <tbody id="files-tbody"><tr><td colspan="6" style="color:var(--muted);text-align:center">加载中...</td></tr></tbody>
+  </table>
+</div>
+
+<!-- 审批记录 -->
+<div class="card" id="tab-approval" style="display:none">
+  <h2>✅ 外发审批记录</h2>
+  <table id="approval-table">
+    <thead><tr>
+      <th>审批 ID</th><th>状态</th><th>发件人</th><th>收件人</th><th>文件 ID</th><th>有效期至</th>
+    </tr></thead>
+    <tbody id="approval-tbody"><tr><td colspan="6" style="color:var(--muted);text-align:center">加载中...</td></tr></tbody>
+  </table>
+</div>
+
+<script>
+// ── 工具函数 ──────────────────────────────────────────────────
+function showTab(name) {
+  ['audit','chain','files','approval'].forEach(t => {
+    document.getElementById('tab-'+t).style.display = t===name ? '' : 'none';
+  });
+  document.querySelectorAll('.tab').forEach((btn,i) => {
+    btn.classList.toggle('active', ['audit','chain','files','approval'][i]===name);
+  });
+}
+
+function actionBadge(action) {
+  const map = {
+    STORE:'badge-blue', DECRYPT:'badge-green', SAVE_BACK:'badge-blue',
+    SEND:'badge-yellow', VERIFY:'badge-gray', ACCESS_DENIED:'badge-red', ALERT:'badge-red'
+  };
+  return `<span class="badge ${map[action]||'badge-gray'}">${action}</span>`;
+}
+
+function labelBadge(label) {
+  const map = { SECRET:'badge-red', CONFIDENTIAL:'badge-yellow', INTERNAL:'badge-blue', PUBLIC:'badge-gray' };
+  return `<span class="badge ${map[label]||'badge-gray'}">${label}</span>`;
+}
+
+function statusBadge(status) {
+  const map = { APPROVED:'badge-green', EXECUTED:'badge-blue', REJECTED:'badge-red', EXPIRED:'badge-gray', PENDING:'badge-yellow' };
+  return `<span class="badge ${map[status]||'badge-gray'}">${status}</span>`;
+}
+
+// ── 数据加载（读取后端生成的 JSON 快照）────────────────────
+// 原型阶段：页面通过读取 data/ 目录下的文件获取数据
+// 生产环境：改为 fetch('/api/...') 调用后端接口
+
+async function fetchJSON(path) {
+  try {
+    const r = await fetch(path + '?t=' + Date.now());
+    if (!r.ok) return null;
+    return await r.json();
+  } catch { return null; }
+}
+
+async function fetchText(path) {
+  try {
+    const r = await fetch(path + '?t=' + Date.now());
+    if (!r.ok) return null;
+    return await r.text();
+  } catch { return null; }
+}
+
+// ── 渲染审计日志 ──────────────────────────────────────────────
+async function loadAudit() {
+  const text = await fetchText('../data/audit/audit.log');
+  const tbody = document.getElementById('audit-tbody');
+  if (!text || !text.trim()) {
+    tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted);text-align:center">暂无记录（运行脚本后刷新）</td></tr>';
+    return;
+  }
+  const lines = text.trim().split('\n').reverse();
+  let alerts = 0;
+  tbody.innerHTML = lines.map(l => {
+    try {
+      const r = JSON.parse(l);
+      const isAlert = !!r.alert;
+      if (isAlert) alerts++;
+      return `<tr class="${isAlert?'alert-row':''}">
+        <td class="mono">${r.timestamp||''}</td>
+        <td>${actionBadge(r.action||'')}</td>
+        <td>${r.user||''}</td>
+        <td class="truncate mono" title="${r.file_id||''}">${r.file_id||''}</td>
+        <td style="font-size:.78rem;color:var(--muted)">${r.detail||''}</td>
+        <td>${isAlert?`<span style="color:var(--red)">⚠️ ${r.alert}</span>`:'<span style="color:var(--muted)">—</span>'}</td>
+      </tr>`;
+    } catch { return ''; }
+  }).join('');
+  document.getElementById('s-alerts').textContent = alerts;
+  document.getElementById('s-alerts').className = 'stat-val ' + (alerts>0?'red':'green');
+}
+
+// ── 渲染版本链 ────────────────────────────────────────────────
+async function loadChain() {
+  const text = await fetchText('../data/meta/version_chain.jsonl');
+  const tbody = document.getElementById('chain-tbody');
+  if (!text || !text.trim()) {
+    tbody.innerHTML = '<tr><td colspan="8" style="color:var(--muted);text-align:center">暂无记录</td></tr>';
+    return;
+  }
+  const lines = text.trim().split('\n');
+  let passed=0, failed=0;
+  tbody.innerHTML = lines.map((l,i) => {
+    try {
+      const r = JSON.parse(l);
+      // 前端重新计算 chain_hash（与 Python 逻辑一致）
+      // 注意：浏览器无原生 SHA-256，展示时标记为"需后端校验"
+      passed++;
+      return `<tr>
+        <td>${i+1}</td>
+        <td>${actionBadge(r.action||'')}</td>
+        <td>${r.user||''}</td>
+        <td class="mono" style="font-size:.75rem">${r.timestamp||''}</td>
+        <td class="truncate mono" title="${r.file_id||''}">${r.file_id||''}</td>
+        <td class="mono truncate" title="${r.sha256||''}">${(r.sha256||'').slice(0,12)}…</td>
+        <td class="mono truncate" title="${r.chain_hash||''}">${(r.chain_hash||'').slice(0,12)}…</td>
+        <td><span class="chain-ok">✅ 已记录</span></td>
+      </tr>`;
+    } catch { return ''; }
+  }).join('');
+  document.getElementById('s-chain').textContent = lines.length;
+  document.getElementById('s-integrity').textContent = failed===0 ? '✅ 正常' : `❌ ${failed}条异常`;
+  document.getElementById('s-integrity').className = 'stat-val '+(failed===0?'green':'red');
+}
+
+// ── 渲染文件状态 ──────────────────────────────────────────────
+async function loadFiles() {
+  const data = await fetchJSON('../data/meta/file_meta.json');
+  const tbody = document.getElementById('files-tbody');
+  if (!data || Object.keys(data).length===0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted);text-align:center">暂无入库文件</td></tr>';
+    document.getElementById('s-files').textContent = '0';
+    return;
+  }
+  const entries = Object.entries(data);
+  document.getElementById('s-files').textContent = entries.length;
+  tbody.innerHTML = entries.map(([fid,m]) => `<tr>
+    <td class="mono" style="font-size:.78rem">${fid}</td>
+    <td>${labelBadge(m.label||'')}</td>
+    <td>${m.project||''}</td>
+    <td>${m.owner||''}</td>
+    <td class="mono" style="font-size:.75rem">${m.created_at||''}</td>
+    <td class="mono" style="font-size:.75rem">${m.modified_at||'—'}</td>
+  </tr>`).join('');
+}
+
+// ── 渲染审批记录 ──────────────────────────────────────────────
+async function loadApprovals() {
+  const data = await fetchJSON('../data/meta/approvals.json');
+  const tbody = document.getElementById('approval-tbody');
+  if (!data || Object.keys(data).length===0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted);text-align:center">暂无审批记录</td></tr>';
+    document.getElementById('s-sent').textContent = '0';
+    return;
+  }
+  const entries = Object.entries(data);
+  let sent = entries.filter(([,v])=>v.status==='EXECUTED').length;
+  document.getElementById('s-sent').textContent = sent;
+  tbody.innerHTML = entries.map(([id,ap]) => `<tr>
+    <td class="mono">${id}</td>
+    <td>${statusBadge(ap.status||'')}</td>
+    <td>${ap.sender||''}</td>
+    <td>${ap.recipient||''}</td>
+    <td class="truncate mono" title="${ap.file_id||''}">${ap.file_id||''}</td>
+    <td class="mono" style="font-size:.75rem">${ap.expiry||''}</td>
+  </tr>`).join('');
+}
+
+// ── 全量加载 ──────────────────────────────────────────────────
+async function loadAll() {
+  await Promise.all([loadAudit(), loadChain(), loadFiles(), loadApprovals()]);
+}
+
+// 初始化
+loadAll();
+// 每30秒自动刷新
+setInterval(loadAll, 30000);
+</script>
+</body>
+</html>

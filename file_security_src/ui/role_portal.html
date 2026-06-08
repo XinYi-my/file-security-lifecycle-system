@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>企业敏感文件多身份流转门户</title>
+<style>
+:root{--bg:#07111f;--panel:#0f1d32;--card:#12233c;--line:#244061;--text:#e8f0ff;--muted:#92a4bf;--blue:#4aa3ff;--cyan:#19d3ff;--green:#2ee59d;--yellow:#ffcc66;--red:#ff5d6c;--purple:#a78bfa;--shadow:0 18px 50px rgba(0,0,0,.28)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 18% 0,#123968 0,#07111f 42%,#050914 100%);color:var(--text);font-family:"Segoe UI",Arial,"Microsoft YaHei",sans-serif;min-height:100vh}header{padding:22px 28px 16px;border-bottom:1px solid rgba(255,255,255,.08);position:sticky;top:0;z-index:5;background:rgba(7,17,31,.9);backdrop-filter:blur(12px)}h1{margin:0;font-size:24px}.sub{margin-top:7px;color:var(--muted);font-size:13px}.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.nav a{color:#cfe6ff;text-decoration:none;border:1px solid rgba(74,163,255,.32);background:rgba(74,163,255,.08);padding:8px 12px;border-radius:999px;font-size:13px}.nav a.active{background:linear-gradient(135deg,rgba(74,163,255,.35),rgba(25,211,255,.18));border-color:rgba(25,211,255,.75)}
+.wrap{display:grid;grid-template-columns:360px 1fr;gap:18px;padding:18px 24px 28px}.panel{background:rgba(15,29,50,.92);border:1px solid rgba(255,255,255,.08);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}.panel h2{margin:0;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08);font-size:16px}.section{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.06)}label{display:block;color:#bdd0ea;font-size:12px;margin:9px 0 5px}input,select,textarea{width:100%;background:#081525;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 11px;font-size:13px;outline:none}textarea{min-height:110px;resize:vertical;line-height:1.55}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}button{border:0;border-radius:12px;padding:10px 12px;background:linear-gradient(135deg,var(--blue),#2563eb);color:white;font-weight:700;cursor:pointer;margin-top:10px;box-shadow:0 10px 26px rgba(74,163,255,.22)}button.secondary{background:linear-gradient(135deg,#334155,#1f2937)}button.danger{background:linear-gradient(135deg,#ef4444,#991b1b)}button.green{background:linear-gradient(135deg,#10b981,#047857)}button.purple{background:linear-gradient(135deg,#8b5cf6,#5b21b6)}button:disabled{opacity:.45;cursor:not-allowed}.hint{font-size:12px;color:var(--muted);line-height:1.65}.mono{font-family:Consolas,Menlo,monospace}.badge{display:inline-flex;align-items:center;border-radius:999px;padding:3px 8px;font-size:12px;border:1px solid rgba(255,255,255,.14);white-space:nowrap}.b-blue{background:rgba(74,163,255,.13);color:#b9dbff}.b-green{background:rgba(46,229,157,.13);color:#b7f7de}.b-red{background:rgba(255,93,108,.14);color:#ffc0c7}.b-yellow{background:rgba(255,204,102,.13);color:#ffe0a3}.b-purple{background:rgba(167,139,250,.14);color:#ddd2ff}.muted{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{background:rgba(18,35,60,.8);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px}.card .k{color:var(--muted);font-size:12px}.card .v{font-size:22px;font-weight:800;margin-top:8px}.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.step{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);border-radius:14px;padding:12px;min-height:88px}.step.ok{border-color:rgba(46,229,157,.5);background:rgba(46,229,157,.08)}.step.bad{border-color:rgba(255,93,108,.5);background:rgba(255,93,108,.08)}.step .name{font-weight:800}.step .desc{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.tablewrap{overflow:auto;max-height:360px;border-radius:14px;border:1px solid rgba(255,255,255,.08)}table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.07);text-align:left;vertical-align:top}th{position:sticky;top:0;background:#10213a;color:#c9dcf4;z-index:1}.toast{position:fixed;right:20px;bottom:18px;max-width:420px;padding:12px 14px;border-radius:14px;display:none;z-index:99}.toast.ok{background:#052e22;border:1px solid rgba(46,229,157,.45)}.toast.err{background:#3a1117;border:1px solid rgba(255,93,108,.5)}pre{white-space:pre-wrap;word-break:break-all;background:#06101d;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px;max-height:260px;overflow:auto}.loginbox{max-width:720px;margin:34px auto;background:rgba(15,29,50,.94);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:22px;box-shadow:var(--shadow)}.roleTitle{display:flex;justify-content:space-between;gap:12px;align-items:center}.hidden{display:none!important}@media(max-width:980px){.wrap{grid-template-columns:1fr}.cards,.flow,.grid2{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="roleTitle">
+    <div>
+      <h1 id="title">企业敏感文件多身份流转门户</h1>
+      <div class="sub" id="subtitle">前端独立身份入口 + 后端角色鉴权 + 文件流程状态同步</div>
+    </div>
+    <div><span id="loginBadge" class="badge b-yellow">未登录</span></div>
+  </div>
+  <div class="nav">
+    <a href="/ui/owner.html" id="navOwner">Owner 项目经理</a>
+    <a href="/ui/editor.html" id="navEditor">Editor 法务</a>
+    <a href="/ui/viewer.html" id="navViewer">Viewer 财务</a>
+    <a href="/ui/external.html" id="navExternal">External 合作方</a>
+  </div>
+</header>
+
+<div id="loginBox" class="loginbox">
+  <h2 id="loginTitle">身份登录</h2>
+  <p class="hint" id="loginDesc">不同入口只能使用对应角色账号登录。登录后后端会按角色控制 API 权限和可见信息。</p>
+  <div class="row">
+    <div><label>用户名</label><input id="loginUser" /></div>
+    <div><label>密码</label><input id="loginPass" type="password" /></div>
+  </div>
+  <button onclick="login()">登录当前身份页面</button>
+  <button class="secondary" onclick="fillCredential()">填入演示账号</button>
+  <p class="hint" id="credHint"></p>
+</div>
+
+<div class="wrap hidden" id="appWrap">
+  <aside class="panel">
+    <h2>当前身份</h2>
+    <div class="section">
+      <div id="whoami" class="hint"></div>
+      <button class="secondary" onclick="logout()">退出登录</button>
+    </div>
+
+    <div class="section ownerOnly">
+      <h3>Owner：加密入库</h3>
+      <label>文件名</label><input id="filename" value="contract.txt" />
+      <label>安全标签</label><select id="label"><option>CONFIDENTIAL</option><option>INTERNAL</option><option>PUBLIC</option><option>SECRET</option></select>
+      <label>项目</label><input id="project" value="projA" />
+      <label>合同草案内容</label><textarea id="content">这是企业合同草案，包含敏感商务条款。
+付款节点：验收后30日内付款。
+保密等级：CONFIDENTIAL。
+版本：V1.0</textarea>
+      <button onclick="storeFile()">加密入库</button>
+    </div>
+
+    <div class="section editorViewerOwner">
+      <h3 id="openTitle">授权访问 / tmpfs</h3>
+      <label>文件 ID</label><input id="fileIdManual" value="projA/confidential/contract.txt" />
+      <select id="fileIdSelect" onchange="if(this.value) fileIdManual.value=this.value"></select>
+      <button onclick="openSessionApi()">解密到 tmpfs</button>
+      <p class="hint">Viewer 打开 CONFIDENTIAL 会被拒绝，适合演示越权访问。</p>
+    </div>
+
+    <div class="section editorOwnerOnly">
+      <h3>Editor：编辑回存</h3>
+      <label>会话目录</label><select id="sessionDir"></select>
+      <label>编辑后的明文</label><textarea id="editContent" placeholder="授权打开后，明文会出现在这里"></textarea>
+      <button class="green" onclick="saveBackApi()">保存并回存加密</button>
+    </div>
+
+    <div class="section ownerOnly">
+      <h3>Owner：审批与外发</h3>
+      <label>审批 ID</label><input id="approvalId" value="WF-2026001" />
+      <label>收件人邮箱</label><input id="recipient" value="partner@example.com" />
+      <label>有效期（天）</label><input id="days" value="7" />
+      <button class="purple" onclick="approveApi()">创建审批</button>
+      <button onclick="sendApi()">生成 .sec 密文包</button>
+    </div>
+
+    <div class="section externalOwnerOnly">
+      <h3>External：接收密文包</h3>
+      <label>.sec 密文包</label><select id="secPath" onchange="if(this.value) secManual.value=this.value"></select>
+      <input id="secManual" value="data/outbox/contract.txt_WF-2026001.sec" />
+      <label>收件人邮箱</label><input id="recvRecipient" value="partner@example.com" />
+      <button class="green" onclick="decryptApi()">收件方解密</button>
+      <pre id="decryptOutput">解密后的文件内容会显示在这里。</pre>
+    </div>
+
+    <div class="section ownerOnly">
+      <h3>Owner：验证与攻击演示</h3>
+      <button onclick="verifyApi()">完整性校验</button>
+      <button class="secondary" onclick="burstApi()">模拟高频访问告警</button>
+      <button class="danger" onclick="tamperApi()">模拟版本链篡改</button>
+      <button class="danger" onclick="cleanApi()">清空演示数据</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="cards">
+      <div class="card"><div class="k">当前流程阶段</div><div class="v" id="sStage">—</div></div>
+      <div class="card"><div class="k">可见文件数</div><div class="v" id="sFiles">0</div></div>
+      <div class="card"><div class="k">外发密文包</div><div class="v" id="sOutbox">0</div></div>
+      <div class="card"><div class="k">告警 / 断链</div><div class="v" id="sAlerts">0</div></div>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <h2>文件流转进展</h2>
+      <div class="section"><div class="flow" id="flow"></div></div>
+      <div class="section hint" id="visibilityHint"></div>
+    </div>
+
+    <div class="grid2" style="margin-top:16px">
+      <div class="panel"><h2>可见文件 / 会话</h2><div class="section tablewrap"><table><thead><tr><th>对象</th><th>信息</th></tr></thead><tbody id="filesBody"></tbody></table></div></div>
+      <div class="panel"><h2>本身份日志 / 接收结果</h2><div class="section tablewrap"><table><thead><tr><th>时间</th><th>动作</th><th>详情</th></tr></thead><tbody id="auditBody"></tbody></table></div></div>
+    </div>
+
+    <div class="panel ownerOnly" style="margin-top:16px">
+      <h2>Owner 完整流转信息：版本链 / 审批 / 外发</h2>
+      <div class="grid2 section">
+        <div><h3>版本链</h3><div class="tablewrap"><table><thead><tr><th>#</th><th>动作</th><th>用户</th><th>文件</th><th>chain_hash</th></tr></thead><tbody id="chainBody"></tbody></table></div></div>
+        <div><h3>审批与外发</h3><div class="tablewrap"><table><thead><tr><th>类型</th><th>ID/包</th><th>信息</th></tr></thead><tbody id="approvalBody"></tbody></table></div></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:16px"><h2>实时操作反馈</h2><div class="section"><pre id="liveLog">等待操作...</pre></div></div>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+const qs = new URLSearchParams(location.search);
+const ROLE = qs.get('role') || window.PORTAL_ROLE || 'Owner';
+const ROLE_INFO = {
+  Owner:{user:'pm01', pass:'Pm@2026', title:'Owner 项目经理门户', desc:'最高权限页面：入库、审批、外发、完整流转审计、版本链校验与攻击演示。'},
+  Editor:{user:'legal01', pass:'Legal@2026', title:'Editor 法务编辑门户', desc:'编辑权限页面：授权解密到 tmpfs，修改合同并回存重加密。'},
+  Viewer:{user:'finance01', pass:'Finance@2026', title:'Viewer 财务只读门户', desc:'只读权限页面：可查看流程进展摘要；访问 CONFIDENTIAL 会被拒绝并记录审计。'},
+  External:{user:'partner01', pass:'Partner@2026', title:'External 外部合作方门户', desc:'外部接收页面：只能通过 .sec 密文包接收文件，不能查看内部审计与版本链。'}
+};
+let token = localStorage.getItem('eviguard_token_' + ROLE) || '';
+let state = null;
+const $ = id => document.getElementById(id);
+function escapeHtml(s){return String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function badge(t,cls='b-blue'){return `<span class="badge ${cls}">${escapeHtml(t)}</span>`}
+function toast(msg,ok=true){const el=$('toast');el.className='toast '+(ok?'ok':'err');el.innerHTML=(ok?'✅ ':'❌ ')+escapeHtml(msg);el.style.display='block';setTimeout(()=>el.style.display='none',3600)}
+function log(msg){const t=new Date().toLocaleTimeString();$('liveLog').textContent='['+t+'] '+msg+'\n'+$('liveLog').textContent}
+async function api(path,data={},method='POST'){
+  const opt={method,headers:{'Content-Type':'application/json','X-Auth-Token':token}};
+  if(method!=='GET') opt.body=JSON.stringify(data);
+  const r=await fetch(path+(method==='GET'?'?t='+Date.now():''),opt);
+  const j=await r.json().catch(()=>({ok:false,error:'响应不是 JSON'}));
+  if(!j.ok){toast(j.error||j.message||'操作失败',false);log('失败：'+(j.error||j.message||JSON.stringify(j)));throw new Error(j.error||'操作失败')}
+  if(j.session&&j.session.token){token=j.session.token;localStorage.setItem('eviguard_token_'+ROLE,token)}
+  if(j.state){state=j.state;render()} else if(path!='/api/state') await refresh();
+  toast(j.message||'操作成功',true);log(j.message||'操作成功');return j;
+}
+async function refresh(){if(!token) return; try{const j=await api('/api/state',{},'GET'); state=j; render();}catch(e){showLogin();}}
+function setupPage(){
+  document.title=ROLE_INFO[ROLE].title; $('title').textContent=ROLE_INFO[ROLE].title; $('subtitle').textContent=ROLE_INFO[ROLE].desc;
+  $('loginTitle').textContent=ROLE_INFO[ROLE].title+' 登录'; $('loginDesc').textContent=ROLE_INFO[ROLE].desc;
+  $('loginUser').value=ROLE_INFO[ROLE].user; $('credHint').innerHTML='演示账号：<span class="mono">'+ROLE_INFO[ROLE].user+'</span> / <span class="mono">'+ROLE_INFO[ROLE].pass+'</span>';
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('active')); const nav=$('nav'+ROLE); if(nav) nav.classList.add('active');
+  applyRoleVisibility(); if(token) refresh(); else showLogin();
+}
+function fillCredential(){ $('loginUser').value=ROLE_INFO[ROLE].user; $('loginPass').value=ROLE_INFO[ROLE].pass; }
+async function login(){const j=await api('/api/login',{username:$('loginUser').value,password:$('loginPass').value,portal:ROLE}); token=j.session.token; localStorage.setItem('eviguard_token_'+ROLE,token); showApp(); await refresh();}
+function logout(){localStorage.removeItem('eviguard_token_'+ROLE); token=''; showLogin();}
+function showLogin(){ $('loginBox').classList.remove('hidden'); $('appWrap').classList.add('hidden'); $('loginBadge').textContent='未登录'; $('loginBadge').className='badge b-yellow'; }
+function showApp(){ $('loginBox').classList.add('hidden'); $('appWrap').classList.remove('hidden'); }
+function applyRoleVisibility(){
+  const isOwner=ROLE==='Owner', isEditor=ROLE==='Editor', isViewer=ROLE==='Viewer', isExternal=ROLE==='External';
+  document.querySelectorAll('.ownerOnly').forEach(e=>e.classList.toggle('hidden',!isOwner));
+  document.querySelectorAll('.editorOwnerOnly').forEach(e=>e.classList.toggle('hidden',!(isOwner||isEditor)));
+  document.querySelectorAll('.editorViewerOwner').forEach(e=>e.classList.toggle('hidden',!(isOwner||isEditor||isViewer)));
+  document.querySelectorAll('.externalOwnerOnly').forEach(e=>e.classList.toggle('hidden',!(isOwner||isExternal)));
+}
+function render(){ if(!state) return; showApp(); const v=state.viewer||{}; $('loginBadge').textContent=(v.user||ROLE_INFO[ROLE].user)+' / '+(v.role||ROLE); $('loginBadge').className='badge '+(v.full_visibility?'b-green':'b-blue'); $('whoami').innerHTML=`登录用户：<b>${escapeHtml(v.user||'')}</b><br>当前角色：<b>${escapeHtml(v.role||'')}</b><br>可见范围：${v.full_visibility?'完整流转信息':'仅本角色允许的信息'}<br><span class="muted">后端会校验 token 与角色，不只是在前端隐藏按钮。</span>`;
+  $('sStage').textContent=(state.progress||{}).current_stage||'—'; $('sFiles').textContent=Object.keys(state.files||{}).length; $('sOutbox').textContent=(state.outbox||[]).length||((state.progress||{}).package_count||0); $('sAlerts').textContent=((state.progress||{}).alert_count||0)+' / '+((state.progress||{}).chain_failed||0);
+  renderFlow(); renderSelects(); renderTables();
+  $('visibilityHint').innerHTML = v.full_visibility ? '当前为 Owner 最高权限页面：可查看完整审计日志、版本链、审批记录、外发密文包和异常告警。' : '当前为低权限页面：只能看到流程进展摘要和与本身份相关的信息，完整流转链路仅 Owner 可见。';
+}
+function renderFlow(){const stages=(state.progress||{}).stages||[]; $('flow').innerHTML=stages.map(s=>`<div class="step ${s.done?'ok':''}"><div class="name">${s.done?'✅':'○'} ${escapeHtml(s.name)}</div><div class="desc">${escapeHtml(s.desc)}</div></div>`).join('')||'<div class="hint">暂无流程</div>';}
+function renderSelects(){
+  const files=Object.keys(state.files||{}); $('fileIdSelect').innerHTML='<option value="">选择可见文件</option>'+files.map(f=>`<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join('');
+  if(files.length && ROLE!=='Viewer') $('fileIdManual').value=files[0];
+  const sessions=state.sessions||[]; $('sessionDir').innerHTML=sessions.map(s=>`<option value="${escapeHtml(s.session_dir)}">${escapeHtml(s.session_dir)} ${s.exists?'':'(已回存)'}</option>`).join('');
+  if(sessions[0]){$('sessionDir').value=sessions[0].session_dir; if(sessions[0].content) $('editContent').value=sessions[0].content;}
+  const outbox=state.outbox||[]; $('secPath').innerHTML='<option value="">选择密文包</option>'+outbox.map(o=>`<option value="${escapeHtml(o.path)}">${escapeHtml(o.name||o.path)}</option>`).join('');
+  if(outbox[0]){$('secManual').value=outbox[0].path; $('secPath').value=outbox[0].path;}
+}
+function renderTables(){
+  const fileRows=[]; Object.entries(state.files||{}).forEach(([fid,m])=>{fileRows.push(`<tr><td class="mono">${escapeHtml(fid)}</td><td>${badge(m.label||'','b-yellow')} 项目=${escapeHtml(m.project||'')} 修改人=${escapeHtml(m.modified_by||'—')}</td></tr>`)});
+  (state.sessions||[]).forEach(s=>fileRows.push(`<tr><td class="mono">tmpfs 会话</td><td>${escapeHtml(s.session_dir)} ${s.exists?badge('明文存在','b-green'):badge('已删除','b-blue')}</td></tr>`));
+  $('filesBody').innerHTML=fileRows.join('')||'<tr><td colspan="2" class="muted">当前身份暂无可见文件；Viewer 仍可手动输入 CONFIDENTIAL 文件 ID 演示拒绝访问。</td></tr>';
+  $('auditBody').innerHTML=(state.audit||[]).slice().reverse().map(r=>`<tr><td class="mono">${escapeHtml(r.timestamp||'')}</td><td>${badge(r.action||'', r.action==='ACCESS_DENIED'||r.action==='ALERT'?'b-red':'b-blue')}</td><td>${escapeHtml(r.detail||r.file_id||'')}</td></tr>`).join('')||'<tr><td colspan="3" class="muted">暂无本身份日志</td></tr>';
+  $('chainBody').innerHTML=(state.chain||[]).map((r,i)=>`<tr><td>${i+1}</td><td>${badge(r.action||'','b-purple')}</td><td>${escapeHtml(r.user||'')}</td><td class="mono">${escapeHtml(r.file_id||'')}</td><td class="mono">${escapeHtml((r.chain_hash||'').slice(0,18))}…</td></tr>`).join('')||'<tr><td colspan="5" class="muted">仅 Owner 可见，或暂无版本链</td></tr>';
+  const approvalRows=[]; Object.entries(state.approvals||{}).forEach(([aid,a])=>approvalRows.push(`<tr><td>审批</td><td class="mono">${escapeHtml(aid)}</td><td>${escapeHtml(a.status||'')} → ${escapeHtml(a.recipient||'')} / ${escapeHtml(a.expiry||'')}</td></tr>`));
+  (state.outbox||[]).forEach(o=>approvalRows.push(`<tr><td>密文包</td><td class="mono">${escapeHtml(o.name||o.path)}</td><td>${escapeHtml(((o.header||{}).recipient)||'')} / ${escapeHtml(((o.header||{}).expiry)||'')}</td></tr>`));
+  $('approvalBody').innerHTML=approvalRows.join('')||'<tr><td colspan="3" class="muted">暂无审批或外发包</td></tr>';
+}
+async function storeFile(){await api('/api/store',{label:$('label').value,project:$('project').value,filename:$('filename').value,content:$('content').value});}
+async function openSessionApi(){const j=await api('/api/open',{file_id:$('fileIdManual').value}); $('editContent').value=j.content||''; await refresh();}
+async function saveBackApi(){await api('/api/save',{session_dir:$('sessionDir').value,content:$('editContent').value}); $('editContent').value='';}
+async function approveApi(){await api('/api/approve',{file_id:$('fileIdManual').value,recipient:$('recipient').value,approval_id:$('approvalId').value,days:$('days').value});}
+async function sendApi(){await api('/api/send',{file_id:$('fileIdManual').value,recipient:$('recipient').value,approval_id:$('approvalId').value,days:$('days').value});}
+async function decryptApi(){const j=await api('/api/decrypt',{sec_path:$('secManual').value,recipient:$('recvRecipient').value}); $('decryptOutput').textContent=j.content||'';}
+async function verifyApi(){try{await api('/api/verify',{file_id:$('fileIdManual').value,now:true});}catch(e){await refresh();}}
+async function burstApi(){await api('/api/demo/burst',{file_id:$('fileIdManual').value,count:6});}
+async function tamperApi(){if(confirm('确认模拟篡改版本链？')) await api('/api/demo/tamper_chain',{index:0});}
+async function cleanApi(){if(confirm('确认清空演示数据？')) await api('/api/demo/clean',{confirm:'yes'});}
+setupPage(); setInterval(()=>{if(token)refresh()},4000);
+</script>
+</body>
+</html>

@@ -1,0 +1,502 @@
+{
+  "generated_at": "2026-06-07T17:11:07",
+  "project": "Eviguard enterprise sensitive file security prototype",
+  "environment": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.10.16 | packaged by conda-forge | (main, Dec  5 2024, 14:07:43) [MSC v.1942 64 bit (AMD64)]",
+    "python_executable": "C:\\Users\\hxy\\.conda\\envs\\hxy\\python.exe",
+    "cryptography": "48.0.0",
+    "workspace_path": "D:\\信息安全大三下\\系统安全课设\\file_security_src\\data\\workspace",
+    "workspace_is_mount": false,
+    "tmpfs_system_check": "NOT_EXECUTED_ON_WINDOWS",
+    "posix_acl_system_check": "NOT_EXECUTED_ON_WINDOWS"
+  },
+  "categories": {
+    "unit": {
+      "category": "unit",
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration_seconds": 1.0539,
+      "cases": [
+        {
+          "id": "UT-01",
+          "category": "unit",
+          "test": "tests.test_unit_security.UnitSecurityTests.test_ut_01_aes_gcm_rejects_wrong_key",
+          "name": "test_ut_01_aes_gcm_rejects_wrong_key",
+          "description": "AES-GCM correct-key recovery and wrong-key authentication failure",
+          "status": "PASS",
+          "duration_seconds": 0.079,
+          "detail": ""
+        },
+        {
+          "id": "UT-02",
+          "category": "unit",
+          "test": "tests.test_unit_security.UnitSecurityTests.test_ut_02_role_label_permission_matrix",
+          "name": "test_ut_02_role_label_permission_matrix",
+          "description": "Role-label permission matrix",
+          "status": "PASS",
+          "duration_seconds": 0.0274,
+          "detail": ""
+        },
+        {
+          "id": "UT-03",
+          "category": "unit",
+          "test": "tests.test_unit_security.UnitSecurityTests.test_ut_03_store_creates_ciphertext_metadata_chain_and_audit",
+          "name": "test_ut_03_store_creates_ciphertext_metadata_chain_and_audit",
+          "description": "Encrypted store, metadata, version-chain and audit records",
+          "status": "PASS",
+          "duration_seconds": 0.1036,
+          "detail": ""
+        },
+        {
+          "id": "UT-04",
+          "category": "unit",
+          "test": "tests.test_unit_security.UnitSecurityTests.test_ut_04_open_allows_editor_and_denies_viewer",
+          "name": "test_ut_04_open_allows_editor_and_denies_viewer",
+          "description": "Authorized open and unauthorized access denial",
+          "status": "PASS",
+          "duration_seconds": 0.1561,
+          "detail": ""
+        },
+        {
+          "id": "UT-05",
+          "category": "unit",
+          "test": "tests.test_unit_security.UnitSecurityTests.test_ut_05_save_back_rotates_dek_and_removes_plaintext",
+          "name": "test_ut_05_save_back_rotates_dek_and_removes_plaintext",
+          "description": "Save-back DEK rotation and plaintext cleanup",
+          "status": "PASS",
+          "duration_seconds": 0.2771,
+          "detail": ""
+        },
+        {
+          "id": "UT-06",
+          "category": "unit",
+          "test": "tests.test_unit_security.UnitSecurityTests.test_ut_06_secure_send_enforces_recipient_and_approval",
+          "name": "test_ut_06_secure_send_enforces_recipient_and_approval",
+          "description": "Secure-send recipient and approval constraints",
+          "status": "PASS",
+          "duration_seconds": 0.1296,
+          "detail": ""
+        },
+        {
+          "id": "UT-07",
+          "category": "unit",
+          "test": "tests.test_unit_security.UnitSecurityTests.test_ut_07_version_chain_detects_record_tampering",
+          "name": "test_ut_07_version_chain_detects_record_tampering",
+          "description": "Version-chain tamper detection",
+          "status": "PASS",
+          "duration_seconds": 0.0762,
+          "detail": ""
+        },
+        {
+          "id": "UT-08",
+          "category": "unit",
+          "test": "tests.test_unit_security.UnitSecurityTests.test_ut_08_high_frequency_access_creates_alert",
+          "name": "test_ut_08_high_frequency_access_creates_alert",
+          "description": "High-frequency access alert",
+          "status": "PASS",
+          "duration_seconds": 0.0808,
+          "detail": ""
+        },
+        {
+          "id": "UT-09",
+          "category": "unit",
+          "test": "tests.test_unit_security.UnitSecurityTests.test_ut_09_trusted_signature_detects_tampering",
+          "name": "test_ut_09_trusted_signature_detects_tampering",
+          "description": "Trusted action signature verification",
+          "status": "PASS",
+          "duration_seconds": 0.1235,
+          "detail": ""
+        }
+      ]
+    },
+    "integration": {
+      "category": "integration",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration_seconds": 6.6818,
+      "cases": [
+        {
+          "id": "IT-01",
+          "category": "integration",
+          "test": "tests.test_integration_api.ApiIntegrationTests.test_it_01_owner_store_updates_ciphertext_and_chain",
+          "name": "test_it_01_owner_store_updates_ciphertext_and_chain",
+          "description": "Owner login and encrypted store",
+          "status": "PASS",
+          "duration_seconds": 0.653,
+          "detail": ""
+        },
+        {
+          "id": "IT-02",
+          "category": "integration",
+          "test": "tests.test_integration_api.ApiIntegrationTests.test_it_02_editor_open_save_and_sign",
+          "name": "test_it_02_editor_open_save_and_sign",
+          "description": "Editor open, edit, save-back and signature confirmation",
+          "status": "PASS",
+          "duration_seconds": 0.8147,
+          "detail": ""
+        },
+        {
+          "id": "IT-03",
+          "category": "integration",
+          "test": "tests.test_integration_api.ApiIntegrationTests.test_it_03_viewer_confidential_access_is_denied",
+          "name": "test_it_03_viewer_confidential_access_is_denied",
+          "description": "Viewer confidential-file denial and audit trail",
+          "status": "PASS",
+          "duration_seconds": 1.0483,
+          "detail": ""
+        },
+        {
+          "id": "IT-04",
+          "category": "integration",
+          "test": "tests.test_integration_api.ApiIntegrationTests.test_it_04_owner_approval_generates_sec_package",
+          "name": "test_it_04_owner_approval_generates_sec_package",
+          "description": "Owner approval and .sec package generation",
+          "status": "PASS",
+          "duration_seconds": 1.3483,
+          "detail": ""
+        },
+        {
+          "id": "IT-05",
+          "category": "integration",
+          "test": "tests.test_integration_api.ApiIntegrationTests.test_it_05_external_receive_creates_confirmation",
+          "name": "test_it_05_external_receive_creates_confirmation",
+          "description": "External receive and signature confirmation",
+          "status": "PASS",
+          "duration_seconds": 1.379,
+          "detail": ""
+        },
+        {
+          "id": "IT-06",
+          "category": "integration",
+          "test": "tests.test_integration_api.ApiIntegrationTests.test_it_06_owner_verifies_chain_file_and_trust",
+          "name": "test_it_06_owner_verifies_chain_file_and_trust",
+          "description": "Owner chain, ciphertext and trust verification",
+          "status": "PASS",
+          "duration_seconds": 1.4377,
+          "detail": ""
+        }
+      ]
+    },
+    "security": {
+      "category": "security",
+      "total": 13,
+      "passed": 13,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration_seconds": 5.2003,
+      "cases": [
+        {
+          "id": "ST-01",
+          "category": "security",
+          "test": "tests.test_security_attacks.ReportSecurityTests.test_st_01_viewer_is_denied_before_session_creation",
+          "name": "test_st_01_viewer_is_denied_before_session_creation",
+          "description": "Unauthorized Viewer access is blocked before decryption",
+          "status": "PASS",
+          "duration_seconds": 0.1017,
+          "detail": ""
+        },
+        {
+          "id": "ST-02",
+          "category": "security",
+          "test": "tests.test_security_attacks.ReportSecurityTests.test_st_02_workspace_plaintext_is_removed_after_save_back",
+          "name": "test_st_02_workspace_plaintext_is_removed_after_save_back",
+          "description": "Workspace plaintext is removed after save-back",
+          "status": "PASS",
+          "duration_seconds": 0.1899,
+          "detail": ""
+        },
+        {
+          "id": "ST-03",
+          "category": "security",
+          "test": "tests.test_security_attacks.ReportSecurityTests.test_st_03_external_package_rejects_wrong_expired_and_tampered_inputs",
+          "name": "test_st_03_external_package_rejects_wrong_expired_and_tampered_inputs",
+          "description": "Wrong, expired and tampered external packages are rejected",
+          "status": "PASS",
+          "duration_seconds": 0.1894,
+          "detail": ""
+        },
+        {
+          "id": "ST-04",
+          "category": "security",
+          "test": "tests.test_security_attacks.ReportSecurityTests.test_st_04_ciphertext_and_version_chain_tampering_are_detected",
+          "name": "test_st_04_ciphertext_and_version_chain_tampering_are_detected",
+          "description": "Ciphertext and version-chain tampering are detected",
+          "status": "PASS",
+          "duration_seconds": 0.1404,
+          "detail": ""
+        },
+        {
+          "id": "ST-05",
+          "category": "security",
+          "test": "tests.test_security_attacks.ReportSecurityTests.test_st_05_high_frequency_open_creates_alert",
+          "name": "test_st_05_high_frequency_open_creates_alert",
+          "description": "Burst access creates an ALERT record",
+          "status": "PASS",
+          "duration_seconds": 0.4803,
+          "detail": ""
+        },
+        {
+          "id": "ST-06",
+          "category": "security",
+          "test": "tests.test_security_attacks.ReportSecurityTests.test_st_06_signature_fails_when_bound_chain_record_is_tampered",
+          "name": "test_st_06_signature_fails_when_bound_chain_record_is_tampered",
+          "description": "Signature verification fails after bound-chain tampering",
+          "status": "PASS",
+          "duration_seconds": 0.1732,
+          "detail": ""
+        },
+        {
+          "id": "ST-A01",
+          "category": "security",
+          "test": "tests.test_security_attacks.ExternalIdentityTests.test_external_session_cannot_claim_another_recipient",
+          "name": "test_external_session_cannot_claim_another_recipient",
+          "description": "External account cannot claim another recipient",
+          "status": "PASS",
+          "duration_seconds": 0.847,
+          "detail": ""
+        },
+        {
+          "id": "ST-A02",
+          "category": "security",
+          "test": "tests.test_security_attacks.ExternalIdentityTests.test_external_state_only_lists_bound_recipient_packages",
+          "name": "test_external_state_only_lists_bound_recipient_packages",
+          "description": "External state only lists packages for its bound recipient",
+          "status": "PASS",
+          "duration_seconds": 1.001,
+          "detail": ""
+        },
+        {
+          "id": "ST-A03",
+          "category": "security",
+          "test": "tests.test_security_attacks.PlaintextBoundaryTests.test_direct_save_rejects_plaintext_outside_workspace",
+          "name": "test_direct_save_rejects_plaintext_outside_workspace",
+          "description": "Direct save-back rejects plaintext outside workspace",
+          "status": "PASS",
+          "duration_seconds": 0.1539,
+          "detail": ""
+        },
+        {
+          "id": "ST-A04",
+          "category": "security",
+          "test": "tests.test_security_attacks.PlaintextBoundaryTests.test_web_store_removes_temporary_plaintext",
+          "name": "test_web_store_removes_temporary_plaintext",
+          "description": "Web store removes temporary upload plaintext",
+          "status": "PASS",
+          "duration_seconds": 0.6242,
+          "detail": ""
+        },
+        {
+          "id": "ST-A05",
+          "category": "security",
+          "test": "tests.test_security_attacks.VersionChainTests.test_broken_prev_hash_is_detected_even_when_record_hash_is_valid",
+          "name": "test_broken_prev_hash_is_detected_even_when_record_hash_is_valid",
+          "description": "Broken prev_hash is detected even with a valid record hash",
+          "status": "PASS",
+          "duration_seconds": 0.1535,
+          "detail": ""
+        },
+        {
+          "id": "ST-A06",
+          "category": "security",
+          "test": "tests.test_security_attacks.WebExposureTests.test_accounts_endpoint_never_returns_passwords",
+          "name": "test_accounts_endpoint_never_returns_passwords",
+          "description": "Public accounts endpoint does not disclose passwords",
+          "status": "PASS",
+          "duration_seconds": 0.573,
+          "detail": ""
+        },
+        {
+          "id": "ST-A07",
+          "category": "security",
+          "test": "tests.test_security_attacks.WebExposureTests.test_sensitive_project_paths_are_not_public",
+          "name": "test_sensitive_project_paths_are_not_public",
+          "description": "Unauthenticated static requests cannot download protected files",
+          "status": "PASS",
+          "duration_seconds": 0.5713,
+          "detail": ""
+        }
+      ]
+    }
+  },
+  "summary": {
+    "total": 28,
+    "passed": 28,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 13.0338
+  },
+  "code_statistics": {
+    "backend_python": {
+      "files": [
+        {
+          "file": "scripts/audit_log.py",
+          "physical_lines": 132,
+          "nonblank_lines": 113
+        },
+        {
+          "file": "scripts/config.py",
+          "physical_lines": 138,
+          "nonblank_lines": 113
+        },
+        {
+          "file": "scripts/crypto_utils.py",
+          "physical_lines": 100,
+          "nonblank_lines": 79
+        },
+        {
+          "file": "scripts/encrypt_store.py",
+          "physical_lines": 174,
+          "nonblank_lines": 142
+        },
+        {
+          "file": "scripts/open_session.py",
+          "physical_lines": 162,
+          "nonblank_lines": 134
+        },
+        {
+          "file": "scripts/save_back.py",
+          "physical_lines": 211,
+          "nonblank_lines": 173
+        },
+        {
+          "file": "scripts/send_sec.py",
+          "physical_lines": 312,
+          "nonblank_lines": 254
+        },
+        {
+          "file": "scripts/user_admin.py",
+          "physical_lines": 112,
+          "nonblank_lines": 86
+        },
+        {
+          "file": "scripts/verify_chain.py",
+          "physical_lines": 302,
+          "nonblank_lines": 255
+        },
+        {
+          "file": "scripts/web_api_server.py",
+          "physical_lines": 975,
+          "nonblank_lines": 868
+        }
+      ],
+      "file_count": 10,
+      "physical_lines": 2618,
+      "nonblank_lines": 2217
+    },
+    "frontend_html": {
+      "files": [
+        {
+          "file": "ui/app.html",
+          "physical_lines": 177,
+          "nonblank_lines": 168
+        },
+        {
+          "file": "ui/control.html",
+          "physical_lines": 138,
+          "nonblank_lines": 129
+        },
+        {
+          "file": "ui/editor.html",
+          "physical_lines": 15,
+          "nonblank_lines": 15
+        },
+        {
+          "file": "ui/external.html",
+          "physical_lines": 15,
+          "nonblank_lines": 15
+        },
+        {
+          "file": "ui/index.html",
+          "physical_lines": 300,
+          "nonblank_lines": 272
+        },
+        {
+          "file": "ui/owner.html",
+          "physical_lines": 138,
+          "nonblank_lines": 129
+        },
+        {
+          "file": "ui/role_portal.html",
+          "physical_lines": 219,
+          "nonblank_lines": 205
+        },
+        {
+          "file": "ui/user_portal.html",
+          "physical_lines": 14,
+          "nonblank_lines": 14
+        },
+        {
+          "file": "ui/viewer.html",
+          "physical_lines": 15,
+          "nonblank_lines": 15
+        }
+      ],
+      "file_count": 9,
+      "physical_lines": 1031,
+      "nonblank_lines": 962
+    },
+    "deployment_shell": {
+      "files": [
+        {
+          "file": "scripts/setup_env.sh",
+          "physical_lines": 334,
+          "nonblank_lines": 298
+        }
+      ],
+      "file_count": 1,
+      "physical_lines": 334,
+      "nonblank_lines": 298
+    },
+    "automated_tests": {
+      "files": [
+        {
+          "file": "tests/run_experiments.py",
+          "physical_lines": 274,
+          "nonblank_lines": 218
+        },
+        {
+          "file": "tests/run_full_suite.py",
+          "physical_lines": 263,
+          "nonblank_lines": 229
+        },
+        {
+          "file": "tests/test_integration_api.py",
+          "physical_lines": 206,
+          "nonblank_lines": 185
+        },
+        {
+          "file": "tests/test_security_attacks.py",
+          "physical_lines": 320,
+          "nonblank_lines": 290
+        },
+        {
+          "file": "tests/test_support.py",
+          "physical_lines": 237,
+          "nonblank_lines": 207
+        },
+        {
+          "file": "tests/test_unit_security.py",
+          "physical_lines": 134,
+          "nonblank_lines": 116
+        }
+      ],
+      "file_count": 6,
+      "physical_lines": 1434,
+      "nonblank_lines": 1245
+    },
+    "total": {
+      "file_count": 26,
+      "physical_lines": 5417,
+      "nonblank_lines": 4722
+    }
+  }
+}

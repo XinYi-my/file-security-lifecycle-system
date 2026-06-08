@@ -1,0 +1,520 @@
+===== UNIT =====
+test_ut_01_aes_gcm_rejects_wrong_key (tests.test_unit_security.UnitSecurityTests) ... ok
+test_ut_02_role_label_permission_matrix (tests.test_unit_security.UnitSecurityTests) ... ok
+test_ut_03_store_creates_ciphertext_metadata_chain_and_audit (tests.test_unit_security.UnitSecurityTests) ... ok
+test_ut_04_open_allows_editor_and_denies_viewer (tests.test_unit_security.UnitSecurityTests) ... ok
+test_ut_05_save_back_rotates_dek_and_removes_plaintext (tests.test_unit_security.UnitSecurityTests) ... ok
+test_ut_06_secure_send_enforces_recipient_and_approval (tests.test_unit_security.UnitSecurityTests) ... ok
+test_ut_07_version_chain_detects_record_tampering (tests.test_unit_security.UnitSecurityTests) ... ok
+test_ut_08_high_frequency_access_creates_alert (tests.test_unit_security.UnitSecurityTests) ... ok
+test_ut_09_trusted_signature_detects_tampering (tests.test_unit_security.UnitSecurityTests) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.054s
+
+OK
+
+✅ 入库完成
+   文件 ID  : projA/confidential/contract.txt
+   密文路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-ve79erhd\data\shared\confidential\contract.txt.enc
+   SHA-256  : 7d9909ff8e2c2cc37e32db11231aee428be8f7add24e4199ad6e24b17f8805e1
+   版本链   : chain_hash=3809d2aba38d047f...
+
+✅ 入库完成
+   文件 ID  : projA/confidential/contract.txt
+   密文路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-7o79oecb\data\shared\confidential\contract.txt.enc
+   SHA-256  : 7d9909ff8e2c2cc37e32db11231aee428be8f7add24e4199ad6e24b17f8805e1
+   版本链   : chain_hash=c60282026fcedcba...
+
+✅ 授权访问成功
+   文件 ID    : projA/confidential/contract.txt
+   会话目录   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-7o79oecb\data\workspace\legal01\20260607_171055_065735  （tmpfs内存盘，退出后自动清空）
+   明文路径   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-7o79oecb\data\workspace\legal01\20260607_171055_065735\contract.txt
+   会话 ID    : 20260607_171055_065735
+
+   ⚠️  请在受控工作区内编辑，完成后运行 save_back.py 回存加密！
+
+✅ 入库完成
+   文件 ID  : projA/confidential/contract.txt
+   密文路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-p7q2v61l\data\shared\confidential\contract.txt.enc
+   SHA-256  : 5d14817aa5453a68fb9b26ca3bf63790f98491f6a96250a78ec62401b0071ae8
+   版本链   : chain_hash=fdde5a0ae4767e33...
+
+✅ 授权访问成功
+   文件 ID    : projA/confidential/contract.txt
+   会话目录   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-p7q2v61l\data\workspace\legal01\20260607_171055_251483  （tmpfs内存盘，退出后自动清空）
+   明文路径   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-p7q2v61l\data\workspace\legal01\20260607_171055_251483\contract.txt
+   会话 ID    : 20260607_171055_251483
+
+   ⚠️  请在受控工作区内编辑，完成后运行 save_back.py 回存加密！
+
+✅ 回存加密完成
+   文件 ID    : projA/confidential/contract.txt
+   密文路径   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-p7q2v61l\data\shared\confidential\contract.txt.enc
+   新 SHA-256 : adfeb32df5488f360469e2f5bb6b0005576c94eb29b09aaa3b77dad801b3df09
+   chain_hash : 4699abdcbccdf737...
+   tmpfs 明文 : 已清除（C:\Users\hxy\AppData\Local\Temp\eviguard-tests-p7q2v61l\data\workspace\legal01\20260607_171055_251483\contract.txt）
+
+✅ 入库完成
+   文件 ID  : projA/confidential/contract.txt
+   密文路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-jfkmzn6g\data\shared\confidential\contract.txt.enc
+   SHA-256  : 7d9909ff8e2c2cc37e32db11231aee428be8f7add24e4199ad6e24b17f8805e1
+   版本链   : chain_hash=c60282026fcedcba...
+
+✅ 外发密文包生成完成
+   文件 ID    : projA/confidential/contract.txt
+   收件人     : partner@example.com
+   有效期至   : 2026-06-14T17:10:55
+   密文包路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-jfkmzn6g\data\outbox\contract.txt_AP-001.sec
+   审批 ID    : AP-001
+
+   ⚠️  收件方需持有 MEK 方可解密，密文包不含明文！
+
+✅ 外发密文包解密成功
+   收件人   : partner@example.com
+   原始摘要 : 7d9909ff8e2c2cc37e32db11231aee428be8f7add24e4199ad6e24b17f8805e1
+   实际摘要 : 7d9909ff8e2c2cc37e32db11231aee428be8f7add24e4199ad6e24b17f8805e1  ✓ 一致
+
+✅ 入库完成
+   文件 ID  : projA/confidential/contract.txt
+   密文路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-_dd_p6ba\data\shared\confidential\contract.txt.enc
+   SHA-256  : 7d9909ff8e2c2cc37e32db11231aee428be8f7add24e4199ad6e24b17f8805e1
+   版本链   : chain_hash=c60282026fcedcba...
+
+✅ 入库完成
+   文件 ID  : projA/confidential/contract.txt
+   密文路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-oue60_ii\data\shared\confidential\contract.txt.enc
+   SHA-256  : 7d9909ff8e2c2cc37e32db11231aee428be8f7add24e4199ad6e24b17f8805e1
+   版本链   : chain_hash=c60282026fcedcba...
+
+===== INTEGRATION =====
+test_it_01_owner_store_updates_ciphertext_and_chain (tests.test_integration_api.ApiIntegrationTests) ... ok
+test_it_02_editor_open_save_and_sign (tests.test_integration_api.ApiIntegrationTests) ... ok
+test_it_03_viewer_confidential_access_is_denied (tests.test_integration_api.ApiIntegrationTests) ... ok
+test_it_04_owner_approval_generates_sec_package (tests.test_integration_api.ApiIntegrationTests) ... ok
+test_it_05_external_receive_creates_confirmation (tests.test_integration_api.ApiIntegrationTests) ... ok
+test_it_06_owner_verifies_chain_file_and_trust (tests.test_integration_api.ApiIntegrationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 6.682s
+
+OK
+[17:10:55] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+[17:10:55] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+[17:10:55] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+[17:10:55] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+
+✅ 入库完成
+   文件 ID  : integration/confidential/contract.txt
+   密文路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-atnqqbwu\data\shared\confidential\contract.txt.enc
+   SHA-256  : 7d9909ff8e2c2cc37e32db11231aee428be8f7add24e4199ad6e24b17f8805e1
+   版本链   : chain_hash=c60282026fcedcba...
+[17:10:56] 127.0.0.1 "POST /api/store HTTP/1.1" 200 -
+[17:10:56] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+[17:10:56] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+[17:10:56] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+[17:10:56] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+
+✅ 入库完成
+   文件 ID  : integration/confidential/contract.txt
+   密文路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-gkh0ssic\data\shared\confidential\contract.txt.enc
+   SHA-256  : 7d9909ff8e2c2cc37e32db11231aee428be8f7add24e4199ad6e24b17f8805e1
+   版本链   : chain_hash=be4bee22b3ee0556...
+[17:10:56] 127.0.0.1 "POST /api/store HTTP/1.1" 200 -
+
+✅ 授权访问成功
+   文件 ID    : integration/confidential/contract.txt
+   会话目录   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-gkh0ssic\data\workspace\legal01\20260607_171056_684935  （tmpfs内存盘，退出后自动清空）
+   明文路径   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-gkh0ssic\data\workspace\legal01\20260607_171056_684935\contract.txt
+   会话 ID    : 20260607_171056_684935
+
+   ⚠️  请在受控工作区内编辑，完成后运行 save_back.py 回存加密！
+[17:10:56] 127.0.0.1 "POST /api/open HTTP/1.1" 200 -
+
+✅ 回存加密完成
+   文件 ID    : integration/confidential/contract.txt
+   密文路径   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-gkh0ssic\data\shared\confidential\contract.txt.enc
+   新 SHA-256 : ebaf83105e195a21ad19b6ba6f33433f1f01d6bc3ef3bcca9ced4836800ee00b
+   chain_hash : 4366a2557440d190...
+   tmpfs 明文 : 已清除（C:\Users\hxy\AppData\Local\Temp\eviguard-tests-gkh0ssic\data\workspace\legal01\20260607_171056_684935\contract.txt）
+[17:10:56] 127.0.0.1 "POST /api/save HTTP/1.1" 200 -
+[17:10:57] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+[17:10:57] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+[17:10:57] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+[17:10:57] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+
+✅ 入库完成
+   文件 ID  : integration/confidential/contract.txt
+   密文路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-v7acqqcp\data\shared\confidential\contract.txt.enc
+   SHA-256  : 7d9909ff8e2c2cc37e32db11231aee428be8f7add24e4199ad6e24b17f8805e1
+   版本链   : chain_hash=3e2afe5c9c03f7e7...
+[17:10:57] 127.0.0.1 "POST /api/store HTTP/1.1" 200 -
+
+✅ 授权访问成功
+   文件 ID    : integration/confidential/contract.txt
+   会话目录   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-v7acqqcp\data\workspace\legal01\20260607_171057_532438  （tmpfs内存盘，退出后自动清空）
+   明文路径   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-v7acqqcp\data\workspace\legal01\20260607_171057_532438\contract.txt
+   会话 ID    : 20260607_171057_532438
+
+   ⚠️  请在受控工作区内编辑，完成后运行 save_back.py 回存加密！
+[17:10:57] 127.0.0.1 "POST /api/open HTTP/1.1" 200 -
+
+✅ 回存加密完成
+   文件 ID    : integration/confidential/contract.txt
+   密文路径   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-v7acqqcp\data\shared\confidential\contract.txt.enc
+   新 SHA-256 : ebaf83105e195a21ad19b6ba6f33433f1f01d6bc3ef3bcca9ced4836800ee00b
+   chain_hash : ea76c2936eadf368...
+   tmpfs 明文 : 已清除（C:\Users\hxy\AppData\Local\Temp\eviguard-tests-v7acqqcp\data\workspace\legal01\20260607_171057_532438\contract.txt）
+[17:10:57] 127.0.0.1 "POST /api/save HTTP/1.1" 200 -
+[17:10:57] 127.0.0.1 "POST /api/open HTTP/1.1" 403 -
+[17:10:58] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+[17:10:58] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+[17:10:58] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+[17:10:58] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+
+✅ 入库完成
+   文件 ID  : integration/confidential/contract.txt
+   密文路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-iyokggpo\data\shared\confidential\contract.txt.enc
+   SHA-256  : 7d9909ff8e2c2cc37e32db11231aee428be8f7add24e4199ad6e24b17f8805e1
+   版本链   : chain_hash=b18cc26f3212933e...
+[17:10:58] 127.0.0.1 "POST /api/store HTTP/1.1" 200 -
+
+✅ 授权访问成功
+   文件 ID    : integration/confidential/contract.txt
+   会话目录   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-iyokggpo\data\workspace\legal01\20260607_171058_718789  （tmpfs内存盘，退出后自动清空）
+   明文路径   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-iyokggpo\data\workspace\legal01\20260607_171058_718789\contract.txt
+   会话 ID    : 20260607_171058_718789
+
+   ⚠️  请在受控工作区内编辑，完成后运行 save_back.py 回存加密！
+[17:10:58] 127.0.0.1 "POST /api/open HTTP/1.1" 200 -
+
+✅ 回存加密完成
+   文件 ID    : integration/confidential/contract.txt
+   密文路径   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-iyokggpo\data\shared\confidential\contract.txt.enc
+   新 SHA-256 : ebaf83105e195a21ad19b6ba6f33433f1f01d6bc3ef3bcca9ced4836800ee00b
+   chain_hash : 67598738fef33069...
+   tmpfs 明文 : 已清除（C:\Users\hxy\AppData\Local\Temp\eviguard-tests-iyokggpo\data\workspace\legal01\20260607_171058_718789\contract.txt）
+[17:10:58] 127.0.0.1 "POST /api/save HTTP/1.1" 200 -
+[17:10:58] 127.0.0.1 "POST /api/open HTTP/1.1" 403 -
+[17:10:59] 127.0.0.1 "POST /api/approve HTTP/1.1" 200 -
+
+✅ 外发密文包生成完成
+   文件 ID    : integration/confidential/contract.txt
+   收件人     : partner@example.com
+   有效期至   : 2026-06-14T17:10:58
+   密文包路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-iyokggpo\data\outbox\contract.txt_AP-INTEGRATION.sec
+   审批 ID    : AP-INTEGRATION
+
+   ⚠️  收件方需持有 MEK 方可解密，密文包不含明文！
+[17:10:59] 127.0.0.1 "POST /api/send HTTP/1.1" 200 -
+[17:10:59] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+[17:10:59] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+[17:10:59] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+[17:10:59] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+
+✅ 入库完成
+   文件 ID  : integration/confidential/contract.txt
+   密文路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-_zwf4uv3\data\shared\confidential\contract.txt.enc
+   SHA-256  : 7d9909ff8e2c2cc37e32db11231aee428be8f7add24e4199ad6e24b17f8805e1
+   版本链   : chain_hash=721835d6ac2546af...
+[17:10:59] 127.0.0.1 "POST /api/store HTTP/1.1" 200 -
+
+✅ 授权访问成功
+   文件 ID    : integration/confidential/contract.txt
+   会话目录   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-_zwf4uv3\data\workspace\legal01\20260607_171100_019476  （tmpfs内存盘，退出后自动清空）
+   明文路径   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-_zwf4uv3\data\workspace\legal01\20260607_171100_019476\contract.txt
+   会话 ID    : 20260607_171100_019476
+
+   ⚠️  请在受控工作区内编辑，完成后运行 save_back.py 回存加密！
+[17:11:00] 127.0.0.1 "POST /api/open HTTP/1.1" 200 -
+
+✅ 回存加密完成
+   文件 ID    : integration/confidential/contract.txt
+   密文路径   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-_zwf4uv3\data\shared\confidential\contract.txt.enc
+   新 SHA-256 : ebaf83105e195a21ad19b6ba6f33433f1f01d6bc3ef3bcca9ced4836800ee00b
+   chain_hash : 81b780d23ba47885...
+   tmpfs 明文 : 已清除（C:\Users\hxy\AppData\Local\Temp\eviguard-tests-_zwf4uv3\data\workspace\legal01\20260607_171100_019476\contract.txt）
+[17:11:00] 127.0.0.1 "POST /api/save HTTP/1.1" 200 -
+[17:11:00] 127.0.0.1 "POST /api/open HTTP/1.1" 403 -
+[17:11:00] 127.0.0.1 "POST /api/approve HTTP/1.1" 200 -
+
+✅ 外发密文包生成完成
+   文件 ID    : integration/confidential/contract.txt
+   收件人     : partner@example.com
+   有效期至   : 2026-06-14T17:11:00
+   密文包路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-_zwf4uv3\data\outbox\contract.txt_AP-INTEGRATION.sec
+   审批 ID    : AP-INTEGRATION
+
+   ⚠️  收件方需持有 MEK 方可解密，密文包不含明文！
+[17:11:00] 127.0.0.1 "POST /api/send HTTP/1.1" 200 -
+
+✅ 外发密文包解密成功
+   收件人   : partner@example.com
+   原始摘要 : ebaf83105e195a21ad19b6ba6f33433f1f01d6bc3ef3bcca9ced4836800ee00b
+   实际摘要 : ebaf83105e195a21ad19b6ba6f33433f1f01d6bc3ef3bcca9ced4836800ee00b  ✓ 一致
+[17:11:00] 127.0.0.1 "POST /api/decrypt HTTP/1.1" 200 -
+[17:11:01] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+[17:11:01] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+[17:11:01] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+[17:11:01] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+
+✅ 入库完成
+   文件 ID  : integration/confidential/contract.txt
+   密文路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-0mmzdbzj\data\shared\confidential\contract.txt.enc
+   SHA-256  : 7d9909ff8e2c2cc37e32db11231aee428be8f7add24e4199ad6e24b17f8805e1
+   版本链   : chain_hash=dd5a5c5b48180406...
+[17:11:01] 127.0.0.1 "POST /api/store HTTP/1.1" 200 -
+
+✅ 授权访问成功
+   文件 ID    : integration/confidential/contract.txt
+   会话目录   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-0mmzdbzj\data\workspace\legal01\20260607_171101_335251  （tmpfs内存盘，退出后自动清空）
+   明文路径   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-0mmzdbzj\data\workspace\legal01\20260607_171101_335251\contract.txt
+   会话 ID    : 20260607_171101_335251
+
+   ⚠️  请在受控工作区内编辑，完成后运行 save_back.py 回存加密！
+[17:11:01] 127.0.0.1 "POST /api/open HTTP/1.1" 200 -
+
+✅ 回存加密完成
+   文件 ID    : integration/confidential/contract.txt
+   密文路径   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-0mmzdbzj\data\shared\confidential\contract.txt.enc
+   新 SHA-256 : ebaf83105e195a21ad19b6ba6f33433f1f01d6bc3ef3bcca9ced4836800ee00b
+   chain_hash : c69deaec51efde58...
+   tmpfs 明文 : 已清除（C:\Users\hxy\AppData\Local\Temp\eviguard-tests-0mmzdbzj\data\workspace\legal01\20260607_171101_335251\contract.txt）
+[17:11:01] 127.0.0.1 "POST /api/save HTTP/1.1" 200 -
+[17:11:01] 127.0.0.1 "POST /api/open HTTP/1.1" 403 -
+[17:11:01] 127.0.0.1 "POST /api/approve HTTP/1.1" 200 -
+
+✅ 外发密文包生成完成
+   文件 ID    : integration/confidential/contract.txt
+   收件人     : partner@example.com
+   有效期至   : 2026-06-14T17:11:01
+   密文包路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-0mmzdbzj\data\outbox\contract.txt_AP-INTEGRATION.sec
+   审批 ID    : AP-INTEGRATION
+
+   ⚠️  收件方需持有 MEK 方可解密，密文包不含明文！
+[17:11:01] 127.0.0.1 "POST /api/send HTTP/1.1" 200 -
+
+✅ 外发密文包解密成功
+   收件人   : partner@example.com
+   原始摘要 : ebaf83105e195a21ad19b6ba6f33433f1f01d6bc3ef3bcca9ced4836800ee00b
+   实际摘要 : ebaf83105e195a21ad19b6ba6f33433f1f01d6bc3ef3bcca9ced4836800ee00b  ✓ 一致
+[17:11:01] 127.0.0.1 "POST /api/decrypt HTTP/1.1" 200 -
+
+────────────────────────────────────────────────────────────
+  文件即时完整性校验: integration/confidential/contract.txt
+  版本链最新 SHA-256: ebaf83105e195a21ad19b6ba6f33433f1f01d6bc3ef3bcca9ced4836800ee00b
+  当前磁盘 SHA-256  : ebaf83105e195a21ad19b6ba6f33433f1f01d6bc3ef3bcca9ced4836800ee00b
+  ✅ 一致，文件未被篡改
+────────────────────────────────────────────────────────────
+
+[17:11:02] 127.0.0.1 "POST /api/verify HTTP/1.1" 200 -
+
+===== SECURITY =====
+test_external_session_cannot_claim_another_recipient (tests.test_security_attacks.ExternalIdentityTests) ... ok
+test_external_state_only_lists_bound_recipient_packages (tests.test_security_attacks.ExternalIdentityTests) ... ok
+test_direct_save_rejects_plaintext_outside_workspace (tests.test_security_attacks.PlaintextBoundaryTests) ... ok
+test_web_store_removes_temporary_plaintext (tests.test_security_attacks.PlaintextBoundaryTests) ... ok
+test_st_01_viewer_is_denied_before_session_creation (tests.test_security_attacks.ReportSecurityTests) ... ok
+test_st_02_workspace_plaintext_is_removed_after_save_back (tests.test_security_attacks.ReportSecurityTests) ... ok
+test_st_03_external_package_rejects_wrong_expired_and_tampered_inputs (tests.test_security_attacks.ReportSecurityTests) ... ok
+test_st_04_ciphertext_and_version_chain_tampering_are_detected (tests.test_security_attacks.ReportSecurityTests) ... ok
+test_st_05_high_frequency_open_creates_alert (tests.test_security_attacks.ReportSecurityTests) ... ok
+test_st_06_signature_fails_when_bound_chain_record_is_tampered (tests.test_security_attacks.ReportSecurityTests) ... ok
+test_broken_prev_hash_is_detected_even_when_record_hash_is_valid (tests.test_security_attacks.VersionChainTests) ... ok
+test_accounts_endpoint_never_returns_passwords (tests.test_security_attacks.WebExposureTests) ... ok
+test_sensitive_project_paths_are_not_public (tests.test_security_attacks.WebExposureTests) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 5.200s
+
+OK
+
+✅ 入库完成
+   文件 ID  : projA/confidential/contract.txt
+   密文路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-fdmyqplo\data\shared\confidential\contract.txt.enc
+   SHA-256  : 7d9909ff8e2c2cc37e32db11231aee428be8f7add24e4199ad6e24b17f8805e1
+   版本链   : chain_hash=8505186edb8f91e0...
+
+✅ 外发密文包生成完成
+   文件 ID    : projA/confidential/contract.txt
+   收件人     : victim@example.com
+   有效期至   : 2026-06-14T17:11:02
+   密文包路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-fdmyqplo\data\outbox\contract.txt_AP-EXT.sec
+   审批 ID    : AP-EXT
+
+   ⚠️  收件方需持有 MEK 方可解密，密文包不含明文！
+[17:11:02] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+[17:11:02] 127.0.0.1 "POST /api/decrypt HTTP/1.1" 403 -
+
+✅ 入库完成
+   文件 ID  : projA/confidential/contract.txt
+   密文路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-921gt859\data\shared\confidential\contract.txt.enc
+   SHA-256  : 7d9909ff8e2c2cc37e32db11231aee428be8f7add24e4199ad6e24b17f8805e1
+   版本链   : chain_hash=06b369833adbb0e5...
+
+✅ 外发密文包生成完成
+   文件 ID    : projA/confidential/contract.txt
+   收件人     : victim@example.com
+   有效期至   : 2026-06-14T17:11:03
+   密文包路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-921gt859\data\outbox\contract.txt_AP-EXT.sec
+   审批 ID    : AP-EXT
+
+   ⚠️  收件方需持有 MEK 方可解密，密文包不含明文！
+
+✅ 入库完成
+   文件 ID  : projA/confidential/other.txt
+   密文路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-921gt859\data\shared\confidential\other.txt.enc
+   SHA-256  : 571cf312abe1ce86451a8d9952aa2572b1e47d5a95e676f61896c221ffaf0d51
+   版本链   : chain_hash=bc1d31e5c6322709...
+
+✅ 外发密文包生成完成
+   文件 ID    : projA/confidential/other.txt
+   收件人     : partner@example.com
+   有效期至   : 2026-06-14T17:11:03
+   密文包路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-921gt859\data\outbox\other.txt_AP-PARTNER.sec
+   审批 ID    : AP-PARTNER
+
+   ⚠️  收件方需持有 MEK 方可解密，密文包不含明文！
+[17:11:03] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+[17:11:03] 127.0.0.1 "GET /api/state HTTP/1.1" 200 -
+
+✅ 入库完成
+   文件 ID  : projA/confidential/contract.txt
+   密文路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-a59n9n54\data\shared\confidential\contract.txt.enc
+   SHA-256  : 7d9909ff8e2c2cc37e32db11231aee428be8f7add24e4199ad6e24b17f8805e1
+   版本链   : chain_hash=6a292e1f970bcb6a...
+[17:11:04] 127.0.0.1 "POST /api/login HTTP/1.1" 200 -
+
+✅ 入库完成
+   文件 ID  : projA/confidential/web-contract.txt
+   密文路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-a2oapx0s\data\shared\confidential\web-contract.txt.enc
+   SHA-256  : 39a946341497be7439c33024d814edc71988e5938987f7660622d6c555677ab0
+   版本链   : chain_hash=80f1278a9b6a113c...
+[17:11:04] 127.0.0.1 "POST /api/store HTTP/1.1" 200 -
+
+✅ 入库完成
+   文件 ID  : projA/confidential/contract.txt
+   密文路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-slm1h28s\data\shared\confidential\contract.txt.enc
+   SHA-256  : 7d9909ff8e2c2cc37e32db11231aee428be8f7add24e4199ad6e24b17f8805e1
+   版本链   : chain_hash=b361ae0c165cea15...
+
+✅ 入库完成
+   文件 ID  : projA/confidential/contract.txt
+   密文路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-1k293o88\data\shared\confidential\contract.txt.enc
+   SHA-256  : 7d9909ff8e2c2cc37e32db11231aee428be8f7add24e4199ad6e24b17f8805e1
+   版本链   : chain_hash=b361ae0c165cea15...
+
+✅ 授权访问成功
+   文件 ID    : projA/confidential/contract.txt
+   会话目录   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-1k293o88\data\workspace\legal01\20260607_171105_331203  （tmpfs内存盘，退出后自动清空）
+   明文路径   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-1k293o88\data\workspace\legal01\20260607_171105_331203\contract.txt
+   会话 ID    : 20260607_171105_331203
+
+   ⚠️  请在受控工作区内编辑，完成后运行 save_back.py 回存加密！
+
+✅ 回存加密完成
+   文件 ID    : projA/confidential/contract.txt
+   密文路径   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-1k293o88\data\shared\confidential\contract.txt.enc
+   新 SHA-256 : 7d9909ff8e2c2cc37e32db11231aee428be8f7add24e4199ad6e24b17f8805e1
+   chain_hash : fb137751072f2af6...
+   tmpfs 明文 : 已清除（C:\Users\hxy\AppData\Local\Temp\eviguard-tests-1k293o88\data\workspace\legal01\20260607_171105_331203\contract.txt）
+
+✅ 入库完成
+   文件 ID  : projA/confidential/contract.txt
+   密文路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-2g5emj_5\data\shared\confidential\contract.txt.enc
+   SHA-256  : 7d9909ff8e2c2cc37e32db11231aee428be8f7add24e4199ad6e24b17f8805e1
+   版本链   : chain_hash=b361ae0c165cea15...
+
+✅ 外发密文包生成完成
+   文件 ID    : projA/confidential/contract.txt
+   收件人     : partner@example.com
+   有效期至   : 2026-06-14T17:11:05
+   密文包路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-2g5emj_5\data\outbox\contract.txt_AP-ST03.sec
+   审批 ID    : AP-ST03
+
+   ⚠️  收件方需持有 MEK 方可解密，密文包不含明文！
+
+✅ 入库完成
+   文件 ID  : projA/confidential/contract.txt
+   密文路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-4tp97g2y\data\shared\confidential\contract.txt.enc
+   SHA-256  : 7d9909ff8e2c2cc37e32db11231aee428be8f7add24e4199ad6e24b17f8805e1
+   版本链   : chain_hash=b361ae0c165cea15...
+❌ 解密失败（GCM 认证标签错误，文件可能被篡改）: 
+
+✅ 入库完成
+   文件 ID  : projA/confidential/contract.txt
+   密文路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-7vpfoomj\data\shared\confidential\contract.txt.enc
+   SHA-256  : 7d9909ff8e2c2cc37e32db11231aee428be8f7add24e4199ad6e24b17f8805e1
+   版本链   : chain_hash=b361ae0c165cea15...
+
+✅ 授权访问成功
+   文件 ID    : projA/confidential/contract.txt
+   会话目录   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-7vpfoomj\data\workspace\legal01\20260607_171105_876296  （tmpfs内存盘，退出后自动清空）
+   明文路径   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-7vpfoomj\data\workspace\legal01\20260607_171105_876296\contract.txt
+   会话 ID    : 20260607_171105_876296
+
+   ⚠️  请在受控工作区内编辑，完成后运行 save_back.py 回存加密！
+
+✅ 授权访问成功
+   文件 ID    : projA/confidential/contract.txt
+   会话目录   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-7vpfoomj\data\workspace\legal01\20260607_171105_914811  （tmpfs内存盘，退出后自动清空）
+   明文路径   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-7vpfoomj\data\workspace\legal01\20260607_171105_914811\contract.txt
+   会话 ID    : 20260607_171105_914811
+
+   ⚠️  请在受控工作区内编辑，完成后运行 save_back.py 回存加密！
+
+✅ 授权访问成功
+   文件 ID    : projA/confidential/contract.txt
+   会话目录   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-7vpfoomj\data\workspace\legal01\20260607_171105_959382  （tmpfs内存盘，退出后自动清空）
+   明文路径   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-7vpfoomj\data\workspace\legal01\20260607_171105_959382\contract.txt
+   会话 ID    : 20260607_171105_959382
+
+   ⚠️  请在受控工作区内编辑，完成后运行 save_back.py 回存加密！
+
+✅ 授权访问成功
+   文件 ID    : projA/confidential/contract.txt
+   会话目录   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-7vpfoomj\data\workspace\legal01\20260607_171106_014741  （tmpfs内存盘，退出后自动清空）
+   明文路径   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-7vpfoomj\data\workspace\legal01\20260607_171106_014741\contract.txt
+   会话 ID    : 20260607_171106_014741
+
+   ⚠️  请在受控工作区内编辑，完成后运行 save_back.py 回存加密！
+
+✅ 授权访问成功
+   文件 ID    : projA/confidential/contract.txt
+   会话目录   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-7vpfoomj\data\workspace\legal01\20260607_171106_066669  （tmpfs内存盘，退出后自动清空）
+   明文路径   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-7vpfoomj\data\workspace\legal01\20260607_171106_066669\contract.txt
+   会话 ID    : 20260607_171106_066669
+
+   ⚠️  请在受控工作区内编辑，完成后运行 save_back.py 回存加密！
+
+⚠️  [系统告警] 用户 legal01 对文件 projA/confidential/contract.txt 访问频率异常，请检查审计日志！
+
+✅ 授权访问成功
+   文件 ID    : projA/confidential/contract.txt
+   会话目录   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-7vpfoomj\data\workspace\legal01\20260607_171106_125431  （tmpfs内存盘，退出后自动清空）
+   明文路径   : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-7vpfoomj\data\workspace\legal01\20260607_171106_125431\contract.txt
+   会话 ID    : 20260607_171106_125431
+
+   ⚠️  请在受控工作区内编辑，完成后运行 save_back.py 回存加密！
+
+✅ 入库完成
+   文件 ID  : projA/confidential/contract.txt
+   密文路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-2i_8y06x\data\shared\confidential\contract.txt.enc
+   SHA-256  : 7d9909ff8e2c2cc37e32db11231aee428be8f7add24e4199ad6e24b17f8805e1
+   版本链   : chain_hash=c84e0062f003b97f...
+
+✅ 入库完成
+   文件 ID  : projA/confidential/contract.txt
+   密文路径 : C:\Users\hxy\AppData\Local\Temp\eviguard-tests-kpgyfz4h\data\shared\confidential\contract.txt.enc
+   SHA-256  : 7d9909ff8e2c2cc37e32db11231aee428be8f7add24e4199ad6e24b17f8805e1
+   版本链   : chain_hash=c84e0062f003b97f...
+[17:11:06] 127.0.0.1 "GET /api/accounts HTTP/1.1" 200 -
+[17:11:07] 127.0.0.1 code 404, message Not Found
+[17:11:07] 127.0.0.1 "GET /data/keys/mek.key HTTP/1.1" 404 -
+[17:11:07] 127.0.0.1 code 404, message Not Found
+[17:11:07] 127.0.0.1 "GET /data/meta/file_meta.json HTTP/1.1" 404 -
+[17:11:07] 127.0.0.1 code 404, message Not Found
+[17:11:07] 127.0.0.1 "GET /data/audit/audit.log HTTP/1.1" 404 -
+[17:11:07] 127.0.0.1 code 404, message Not Found
+[17:11:07] 127.0.0.1 "GET /scripts/config.py HTTP/1.1" 404 -
+[17:11:07] 127.0.0.1 "GET /ui/index.html HTTP/1.1" 200 -
